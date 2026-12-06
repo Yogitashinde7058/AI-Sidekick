@@ -208,7 +208,7 @@ function speakReply(text) {
 // =====================================
 
 async function getAIResponse(message) {
-    const response = await fetch("http://127.0.0.1:8000/chat", {
+    const response = await fetch("https://ai-sidekick-2.onrender.com/chat", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
