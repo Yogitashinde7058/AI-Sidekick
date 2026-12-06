@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Sidekick | Personal AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div>
+            <h1>🤖 AI Sidekick</h1>
+            <p>Your Personal AI Assistant</p>
+        </div>
+        <div class="status">● AI Assistant Online</div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <main class="chat-container">
+
+        <section class="dashboard">
+            <div class="welcome">
+                <div>
+                    <h2>Welcome to AI Sidekick 👋</h2>
+                    <p>Your smart workspace. What would you like to do today?</p>
+                </div>
+                <div class="welcome-icon">✨</div>
+            </div>
+
+            <!-- FEATURE CARDS -->
+            <div class="feature-grid">
+
+                <div class="feature-card" onclick="document.getElementById('userInput').focus()">
+                    <div class="feature-icon">💬</div>
+                    <h3>AI Chatbot</h3>
+                    <p>Ask questions and get AI answers.</p>
+                </div>
+
+                <div class="feature-card" onclick="document.getElementById('voiceBtn').click()">
+                    <div class="feature-icon">🎙️</div>
+                    <h3>Voice Assistant</h3>
+                    <p>Talk to your personal AI assistant.</p>
+                </div>
+
+                <div class="feature-card" onclick="useAIFeature('Summarize this text in simple and short points: ')">
+                    <div class="feature-icon">📝</div>
+                    <h3>Text Summarizer</h3>
+                    <p>Get short summaries of your text.</p>
+                </div>
+
+                <div class="feature-card" onclick="document.getElementById('pdfInput').click()">
+                    <div class="feature-icon">📄</div>
+                    <h3>Document / PDF</h3>
+                    <p>Select a PDF document.</p>
+                    <input type="file" id="pdfInput" accept=".pdf" hidden>
+                </div>
+
+                <div class="feature-card" onclick="useAIFeature('Create professional content about: ')">
+                    <div class="feature-icon">✍️</div>
+                    <h3>AI Content Generator</h3>
+                    <p>Generate ideas and written content.</p>
+                </div>
+
+                <div class="feature-card" onclick="document.getElementById('taskInput').focus()">
+                    <div class="feature-icon">✅</div>
+                    <h3>Task Management</h3>
+                    <p>Manage your daily activities.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TASK MANAGER -->
+        <section class="task-section">
+            <h2>✅ My Tasks</h2>
+            <div class="task-input-area">
+                <input type="text" id="taskInput" placeholder="Add your daily task...">
+                <button type="button" id="addTaskBtn">+ Add Task</button>
+            </div>
+            <ul id="taskList"></ul>
+        </section>
+
+        <!-- AI CHAT -->
+        <section class="chat-section" id="chatSection">
+
+            <div class="section-heading">
+                <div>
+                    <h2>💬 AI Chat Assistant</h2>
+                    <p>Chat with your intelligent AI Sidekick</p>
+                </div>
+                <div class="chat-actions">
+                    <button id="newChatBtn" class="new-chat-btn" type="button">+ New Chat</button>
+                    <button id="clearChatBtn" class="clear-chat-btn" type="button">Clear Chat 🗑️</button>
+                    <button id="downloadChatBtn" class="download-chat-btn" type="button">⬇ Download</button>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    Hello! 👋 I'm your AI Sidekick.
+                    How can I help you today?
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Ask me anything..."
+                    autocomplete="off"
+                >
+                <button id="voiceBtn" type="button" title="Voice Input">🎤</button>
+                <button id="stopVoiceBtn" type="button" title="Stop AI Voice">🔇</button>
+                <button id="sendBtn" type="button">Send ➤</button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Powered by AI Sidekick 🤖 | Your Smart AI Workspace</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+<!-- DASHBOARD FEATURE ACTIONS + TASK MANAGER -->
+<script>
+    // Send a ready-made prompt to the existing AI chat
+    function useAIFeature(prompt) {
+        const input = document.getElementById("userInput");
+        input.value = prompt;
+        input.focus();
+        document.getElementById("chatSection").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    // Task manager with local storage
+    const taskInput = document.getElementById("taskInput");
+    const addTaskBtn = document.getElementById("addTaskBtn");
+    const taskList = document.getElementById("taskList");
+
+    let tasks = JSON.parse(localStorage.getItem("sidekickTasks") || "[]");
+
+    function saveTasks() {
+        localStorage.setItem("sidekickTasks", JSON.stringify(tasks));
+    }
+
+    function renderTasks() {
+        taskList.innerHTML = "";
+
+        tasks.forEach((task, index) => {
+            const li = document.createElement("li");
+
+            const taskText = document.createElement("span");
+            taskText.textContent = task.text;
+            if (task.completed) {
+                taskText.style.textDecoration = "line-through";
+                taskText.style.opacity = "0.5";
+            }
+
+            const completeBtn = document.createElement("button");
+            completeBtn.textContent = task.completed ? "Undo" : "✓";
+            completeBtn.type = "button";
+            completeBtn.onclick = () => {
+                tasks[index].completed = !tasks[index].completed;
+                saveTasks();
+                renderTasks();
+            };
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "🗑️";
+            deleteBtn.type = "button";
+            deleteBtn.onclick = () => {
+                tasks.splice(index, 1);
+                saveTasks();
+                renderTasks();
+            };
+
+            li.append(taskText, completeBtn, deleteBtn);
+            taskList.appendChild(li);
+        });
+    }
+
+    addTaskBtn.addEventListener("click", () => {
+        const text = taskInput.value.trim();
+        if (!text) return;
+
+        tasks.push({ text, completed: false });
+        saveTasks();
+        renderTasks();
+        taskInput.value = "";
+    });
+
+    taskInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") addTaskBtn.click();
+    });
+
+    // PDF selection notice: PDF reading needs backend support
+    document.getElementById("pdfInput").addEventListener("change", (event) => {
+        const file = event.target.files[0];
+        if (file) {
+            alert("PDF selected: " + file.name +
+                "\nPDF reading and question answering will be connected in the next step.");
+        }
+    });
+
+    renderTasks();
+</script>
+
+</body>
+</html>
