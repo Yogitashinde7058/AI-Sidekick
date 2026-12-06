@@ -1,5 +1,8 @@
 # 🤖 AI Sidekick – Your Personal AI Assistant
 
+## 🚀 Live Demo
+[Click Here to View Live Project](https://ai-sidekick-frontend.onrender.com)
+
 AI Sidekick is a personal AI assistant built using Python, FastAPI, JavaScript, HTML, CSS, and Google Gemini API.
 
 It provides an interactive chat experience with AI-powered responses, voice interaction, and task management.
