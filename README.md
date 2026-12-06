@@ -108,6 +108,9 @@ Backend URL: `http://127.0.0.1:8000`
 
 Open `frontend/index.html` using VS Code Live Server.
 
+**Backend Demo**
+https://ai-sidekick-2.onrender.com/docs?utm_source
+
 ## 🎯 Project Goal
 
 The goal of AI Sidekick is to build a simple and useful personal AI assistant that combines AI-powered conversations, voice interaction, and productivity tools.
